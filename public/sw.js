@@ -5,9 +5,9 @@
  * stockées : elles ne doivent pas survivre à la fermeture de session.
  */
 
-const VERSION = "tev-v1";
+const VERSION = "tev-v2";
 const CACHE = `tev-${VERSION}`;
-const PAGES = ["/", "/urgence"];
+const PAGES = ["/", "/urgence", "/studio"];
 const PREFIXE_ASSETS = "/_next/static/";
 
 async function precacherPage(cache, chemin) {

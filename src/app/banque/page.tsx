@@ -57,6 +57,23 @@ export default async function Banque() {
         le hasard tombe juste.
       </p>
 
+      <Link
+        href="/studio"
+        className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-accent/30 bg-accent/10 px-4 py-3 transition-colors hover:border-accent/60"
+      >
+        <span>
+          <span className="block text-sm font-semibold text-accent">
+            Studio photo
+          </span>
+          <span className="mt-0.5 block text-xs text-texte-doux">
+            Détoure, compose et exporte une image repère, sur ton appareil.
+          </span>
+        </span>
+        <span aria-hidden="true" className="text-accent">
+          →
+        </span>
+      </Link>
+
       {!utilisateur && (
         <div className="mt-8 rounded-2xl border border-trait bg-carte p-5">
           <p className="text-sm text-texte-doux">
