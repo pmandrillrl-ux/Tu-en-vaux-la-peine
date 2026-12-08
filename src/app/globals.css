@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fond: #09090b;
+  --color-carte: #18181b;
+  --color-carte-haute: #27272a;
+  --color-trait: rgba(255, 255, 255, 0.08);
+  --color-texte: #fafafa;
+  --color-texte-doux: #a1a1aa;
+  --color-accent: #fbbf24;
+  --color-accent-encre: #1c1003;
+  --color-urgence: #f87171;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-fond);
+    background-image: radial-gradient(
+      140% 90% at 50% 30%,
+      #1c1917 0%,
+      var(--color-fond) 62%
+    );
+    background-attachment: fixed;
+    color: var(--color-texte);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.45;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Rythme du cercle de respiration : 4 s d'inspiration, 6 s d'expiration. */
+@keyframes souffle {
+  0% {
+    transform: scale(0.78);
+  }
+  40% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(0.78);
+  }
+}
+
+.souffle {
+  animation: souffle 10s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .souffle {
+    animation: none;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
